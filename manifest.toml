@@ -5,7 +5,7 @@ name = "Tuwunel"
 description.en = "Simple, fast and reliable chat server powered by Matrix based on Conduit and Conduwuit"
 description.fr = "Serveur de chat simple, rapide et fiable alimenté par Matrix"
 
-version = "2.0.0~ynh1"
+version = "2.1.1~ynh1"
 
 maintainers = []
 
@@ -76,34 +76,44 @@ ram.runtime = "50M"
         extract = false
         rename = "lk-jwt-service"
 
-        amd64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.5.0/lk-jwt-service_linux_amd64"
-        amd64.sha256 = "64037370269eb5706a31a1949302a3fe1acfb0986d45aa638ded4300cd80276f"
-        arm64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.5.0/lk-jwt-service_linux_arm64"
-        arm64.sha256 = "ed0ba3be3fb6bd3fcf8ece8d835a5b7c0a7f8bc89fe562002b843b73c4e7914c"
+        amd64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_amd64"
+        amd64.sha256 = "7347209558d077322b40a4ae2c73d8e0d9ba9cb8f84bcdacae3b0dc1e897ec05"
+        arm64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_arm64"
+        arm64.sha256 = "2883984a197271253e950ba58c63a85e9cf8162e5af944acd573d993b1662527"
+
+        autoupdate.strategy = "latest_github_release"
+        autoupdate.upstream = "https://github.com/element-hq/lk-jwt-service"
+        autoupdate.asset.arm64 = "lk-jwt-service_linux_arm64"
+        autoupdate.asset.amd64 = "lk-jwt-service_linux_amd64"
 
         [resources.sources.livekit]
         prefetch = false
         extract = true
         in_subdir = false
 
-        amd64.url = "https://github.com/livekit/livekit/releases/download/v1.12.0/livekit_1.12.0_linux_amd64.tar.gz"
-        amd64.sha256 = "9b89eb169c6c5795393bad6b52a9d0c73640a5993b37162558b4e249e5fe3aee"
-        arm64.url = "https://github.com/livekit/livekit/releases/download/v1.12.0/livekit_1.12.0_linux_arm64.tar.gz"
-        arm64.sha256 = "e72adb7d824b300ce54dde7c80c901d4062d1ca2f74b14d6fa56cbe32cc2b07a"
+        amd64.url = "https://github.com/livekit/livekit/releases/download/v1.14.0/livekit_1.14.0_linux_amd64.tar.gz"
+        amd64.sha256 = "9e1e8fccab70d0b5c0c9a507e94d0935fa8aead7aeef9bb4140a1127a1af793b"
+        arm64.url = "https://github.com/livekit/livekit/releases/download/v1.14.0/livekit_1.14.0_linux_arm64.tar.gz"
+        arm64.sha256 = "30938fd4ffbee4d9e828e5c411342d7d3c9babe4dc0313b6046400ef7c4908c5"
+
+        autoupdate.strategy = "latest_github_release"
+        autoupdate.upstream = "https://github.com/livekit/livekit"
+        autoupdate.asset.arm64 = "livekit_\\d+(\\.\\d+)+_linux_arm64\\.tar\\.gz"
+        autoupdate.asset.amd64 = "livekit_\\d+(\\.\\d+)+_linux_amd64\\.tar\\.gz"
 
         [resources.sources.main]
         in_subdir = false
         extract = true
         format = "zst"
         rename = "tuwunel"
-        arm64.url = "https://github.com/matrix-construct/tuwunel/releases/download/v2.0.0-assets/v2.0.0-assets-release-default-aarch64-v8-linux-gnu-tuwunel.zst"
-        arm64.sha256 = "4a2b885d492817bcee21fcc43f8053384d9e6a9af3245faac679fa9612e40444"
-        amd64.url = "https://github.com/matrix-construct/tuwunel/releases/download/v2.0.0-assets/v2.0.0-assets-release-default-x86_64-v1-linux-gnu-tuwunel.zst"
-        amd64.sha256 = "1e4df9d39b6a62d4c98fd8732c57525b03e4c61654df1d2b7cfb61da9af97a0d"
+        arm64.url = "https://github.com/matrix-construct/tuwunel/releases/download/v2.1.1/v2.1.1-release-default-aarch64-v8-linux-gnu-tuwunel.zst"
+        arm64.sha256 = "d792519e091d49cc9307e2c639b6076f27be6dec7eca9e46a7adbf64398ee3ba"
+        amd64.url = "https://github.com/matrix-construct/tuwunel/releases/download/v2.1.1/v2.1.1-release-default-x86_64-v1-linux-gnu-tuwunel.zst"
+        amd64.sha256 = "0e8ae951cd07d2badca4a09d5cd93149b6058aafdec3ae34cbb612ca31bd0ce5"
         autoupdate.strategy = "latest_github_release"
-	autoupdate.version_regex = "v(\\d+\\.\\d+\\.\\d+)-assets"
-        autoupdate.asset.arm64 = "^v\\d+(\\.\\d+){2,3}-assets-release-default-aarch64-v8-linux-gnu-tuwunel\\.zst$"
-        autoupdate.asset.amd64 = "^v\\d+(\\.\\d+){2,3}-assets-release-default-x86_64-v1-linux-gnu-tuwunel\\.zst$"
+	#autoupdate.version_regex = "v(\\d+\\.\\d+\\.\\d+)"
+        autoupdate.asset.arm64 = "^v\\d+(\\.\\d+){2,3}-release-default-aarch64-v8-linux-gnu-tuwunel\\.zst$"
+        autoupdate.asset.amd64 = "^v\\d+(\\.\\d+){2,3}-release-default-x86_64-v1-linux-gnu-tuwunel\\.zst$"
 
 [resources.system_user]
 
