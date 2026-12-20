@@ -123,8 +123,8 @@ chown $app:$app "$install_dir/tuwunel.toml"
 if ynh_app_upgrading_from_version_before_or_equal_to 2.1.1~ynh2 && [ $calls_enabled -eq 1 ]; then
     ynh_systemctl --service="$app"-lk-jwt.service --action=stop
 
-    ynh_config_remove_systemd --service="$app"-lk-jwt --template=$app-lk-jwt.service
-    yunohost service remove "$app"-lk-jwt --description 'RTC Livekit JWT service for element call.'
+    ynh_config_remove_systemd "$app"-lk-jwt
+    yunohost service remove "$app"-lk-jwt
 
     ynh_safe_rm $install_dir/lk-jwt
 fi
