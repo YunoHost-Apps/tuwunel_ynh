@@ -3137,6 +3137,12 @@ turn_secret = "__TURN_PASSWORD__"
 #
 #livekit_url = ""
 
+
+[global.livekit]
+url = "wss://__DOMAIN__/livekit/sfu"
+api_key = "__LIVEKIT_KEY__"
+api_secret = "__LIVEKIT_SECRET__"
+
 # Custom MatrixRTC transports.
 #
 # If you're looking to setup Element Call / MatrixRTC with Livekit,

@@ -151,7 +151,7 @@ rtc:
 # Keys are used for JWT authentication, server APIs would require a keypair in order to generate access tokens
 # and make calls to the server
 keys:
-  element_call: __LIVEKIT_SECRET__
+  __LIVEKIT_KEY__: __LIVEKIT_SECRET__
 # Logging config
 logging:
   # log level, valid values: debug, info, warn, error
@@ -205,6 +205,12 @@ room:
 #   # list of URLs to be notified of room events
 #   urls:
 #     - https://your-host.com/handler
+
+webhook:
+  api_key: __LIVEKIT_KEY__
+  urls:
+    - https://__DOMAIN__/_tuwunel/livekit/webhook
+
 
 # Signal Relay
 # since v1.4.0, a more reliable, psrpc based signal relay is available
