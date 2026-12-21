@@ -5,7 +5,7 @@ name = "Tuwunel"
 description.en = "Simple, fast and reliable chat server powered by Matrix based on Conduit and Conduwuit"
 description.fr = "Serveur de chat simple, rapide et fiable alimenté par Matrix"
 
-version = "2.1.1~ynh2"
+version = "2.1.1~ynh3"
 
 maintainers = []
 
@@ -63,28 +63,13 @@ ram.runtime = "50M"
 
     [install.calls_enabled]
     ask.en = "Would you like to use this matrix server for voice/video calling?"
-    help.en = "This will automatically setup and configure the required packages to enable this (Coturn, LiveKit, lk-jwt-service)"
+    help.en = "This will automatically setup and configure the required packages to enable this (Coturn and LiveKit)"
     type = "boolean"
     default = true
 
 [resources]
 
     [resources.sources]
-
-        [resources.sources.lk_jwt]
-        prefetch = false
-        extract = false
-        rename = "lk-jwt-service"
-
-        amd64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_amd64"
-        amd64.sha256 = "7347209558d077322b40a4ae2c73d8e0d9ba9cb8f84bcdacae3b0dc1e897ec05"
-        arm64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_arm64"
-        arm64.sha256 = "2883984a197271253e950ba58c63a85e9cf8162e5af944acd573d993b1662527"
-
-        autoupdate.strategy = "latest_github_release"
-        autoupdate.upstream = "https://github.com/element-hq/lk-jwt-service"
-        autoupdate.asset.arm64 = "lk-jwt-service_linux_arm64"
-        autoupdate.asset.amd64 = "lk-jwt-service_linux_amd64"
 
         [resources.sources.livekit]
         prefetch = false
@@ -157,7 +142,6 @@ tuwunel_federation.exposed = "TCP"
 livekit.default = 7880
 livekit_rtc.default = 7881
 livekit_rtc.exposed = "TCP"
-livekit_jwt.default = 8080
 
 [resources.apt]
 packages = [ "ffmpeg" ]
