@@ -3142,6 +3142,7 @@ turn_secret = "__TURN_PASSWORD__"
 url = "wss://__DOMAIN__/livekit/sfu"
 api_key = "__LIVEKIT_KEY__"
 api_secret = "__LIVEKIT_SECRET__"
+remote_publish_servers = ['.*']
 
 # Custom MatrixRTC transports.
 #
