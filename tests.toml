@@ -33,7 +33,7 @@ test_format = 1.0
     args.jitsi_server = "domain.tld"
 
     test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.name = "2.1.1~ynh1"
-    test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.calls_enabled = true
-    test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.registration = true
     test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.server_name = "domain.tld"
+    test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.registration = true
+    test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.calls_enabled = true
     test_upgrade_from.e3ebe8320f3b059bd510ce0757d5f2076ca61078.args.jitsi_server = "domain.tld"
