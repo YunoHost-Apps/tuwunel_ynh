@@ -3138,11 +3138,11 @@ turn_secret = "__TURN_PASSWORD__"
 #livekit_url = ""
 
 
-[global.livekit]
-url = "wss://__DOMAIN__/livekit/sfu"
-api_key = "__LIVEKIT_KEY__"
-api_secret = "__LIVEKIT_SECRET__"
-remote_publish_servers = ['.*']
+__ENABLE_LIVEKIT__[global.livekit]
+__ENABLE_LIVEKIT__url = "wss://__DOMAIN__/livekit/sfu"
+__ENABLE_LIVEKIT__api_key = "element_call"
+__ENABLE_LIVEKIT__api_secret = "__LIVEKIT_SECRET__"
+__ENABLE_LIVEKIT__remote_publish_servers = ['.*']
 
 # Custom MatrixRTC transports.
 #

@@ -7,11 +7,10 @@ source /usr/share/yunohost/helpers
 # RETRIEVE ARGUMENTS FROM THE MANIFEST
 #=================================================
 
-federation="true"
-registration_token=$(ynh_string_random --length=27)
-
-ynh_app_setting_set --key=federation --value=$federation
-ynh_app_setting_set --key=registration_token --value=$registration_token
+ynh_app_setting_set_default --key=federation --value="true"
+ynh_app_setting_set_default --key=registration_token --value="$(ynh_string_random --length=27)"
+ynh_app_setting_set_default --key=enable_livekit --value="#"
+ynh_app_setting_set_default --key=livekit_secret --value="$(ynh_string_random --length=40)"
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCES
@@ -25,9 +24,6 @@ chmod +x "$install_dir/tuwunel"
 
 # Setup LiveKit for calls if enabled
 if [ $calls_enabled -eq 1 ]; then
-    ynh_app_setting_set_default --key=livekit_secret --value="$(ynh_string_random --length=40)"
-    ynh_app_setting_set_default --key=livekit_key --value="$(ynh_string_random --length=20)"
-
     chown "$app" -R "$install_dir"
 
     # Install livekit server
