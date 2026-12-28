@@ -14,6 +14,7 @@ test_format = 1.0
 
     args.server_name = "domain.tld"
     args.registration = false
+    args.calls_enabled = false
 
 [with_livekit]
 
