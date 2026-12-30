@@ -40,6 +40,8 @@ if [ $calls_enabled -eq 1 ]; then
 
     # Install livekit server for element-call
     ynh_setup_source --source_id=livekit --dest_dir="$install_dir/livekit"
+else
+    livekit_secret=""
 fi
 
 #=================================================
